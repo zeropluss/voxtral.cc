@@ -1,0 +1,1073 @@
+class Ajax {
+
+    #action;
+    #data = {};
+
+    constructor(action) {
+        this.#action = action;
+    }
+
+    addData(data) {
+        Object.assign(this.#data, data);
+    }
+
+    run(onSuccess) {
+
+        let body = jQuery('body');
+
+        jQuery.ajax({
+            type: 'post',
+            dataType: 'json',
+            url: '/wp-admin/admin-ajax.php',
+            data: Object.assign({
+                action: this.#action,
+                current_page_id: jQuery(body).data('id'),
+                current_page_is_post: jQuery(body).data('is-post'),
+                current_page_search: (new URLSearchParams(window.location.search)).get('s'),
+            }, this.#data),
+            success: function (response) {
+
+                if (response.success) {
+                    onSuccess(response.data);
+                }
+
+            }
+        });
+
+    }
+
+}
+
+class DynamicModule {
+
+    #id;
+
+    #spots = {
+        filters: [],
+        search: [],
+        calendar: [],
+        results: [],
+        more: [],
+        count: [],
+    }
+
+    #iteration;
+
+    #search = '';
+    #day = '';
+    #checks = [];
+
+    constructor(id) {
+        this.#id = id;
+        this.resetIteration();
+    }
+
+    addCalendarSpot(element) {
+
+        let dynamicModule = this;
+
+        jQuery(element).find('.calendar__day--results').click(function () {
+
+            if (!jQuery(this).hasClass('calendar__day--results--hidden')) {
+
+                for (let i = 0; i < dynamicModule.#spots.calendar.length; i++) {
+                    jQuery(dynamicModule.#spots.calendar[i]).find('.calendar__day--results').removeClass('calendar__day--selected');
+                }
+
+                jQuery(this).addClass('calendar__day--selected');
+
+                dynamicModule.#day = jQuery(this).data('day');
+
+                dynamicModule.filter();
+
+            }
+
+        });
+
+        this.#spots.calendar.push(element);
+
+    }
+
+    addSearchSpot(element) {
+
+        let dynamicModule = this;
+
+        // Actualizamos cadena a buscar.
+        jQuery(element).find('.search__input').on('input', function () {
+            dynamicModule.#search = jQuery(this).val();
+        });
+
+        // Actualizamos resultados cuando se hace submit del form del buscador.
+        jQuery(element).find('.search').on('submit', function (e) {
+            e.preventDefault();
+            dynamicModule.filter();
+        });
+
+        // Actualizamos resultados cuando se clica en borrar campo.
+        jQuery(element).find('.search__icon--delete').click(function () {
+            jQuery(element).find('.search').trigger('submit');
+        });
+
+        this.#spots.search.push(element);
+
+    }
+
+    addFiltersSpot(element) {
+
+        let dynamicModule = this;
+
+        jQuery(element).find('input[type="checkbox"]').change(function () {
+
+            dynamicModule.#checks = [];
+
+            jQuery(element).find('input[type="checkbox"]:checked').each(function () {
+                dynamicModule.#checks.push(jQuery(this).val());
+            });
+
+            dynamicModule.filter();
+
+        });
+
+        this.#spots.filters.push(element);
+
+    }
+
+    addResultsSpot(element) {
+        let spot = jQuery(element).parent();
+        jQuery(element).remove();
+        this.#spots.results.push(spot);
+    }
+
+    addMoreSpot(element) {
+
+        let dynamicModule = this;
+
+        jQuery(element).find('a').click(function (e) {
+
+            e.preventDefault();
+
+            if (!jQuery(this).hasClass('button--state-disabled')) {
+                dynamicModule.loadMore();
+            }
+
+        });
+
+        this.#spots.more.push(element);
+
+    }
+
+    addCountSpot(element) {
+
+        let dynamicModule = this;
+
+        jQuery(element).find('.dynamic-module--count__reset').click(function (e) {
+
+            e.preventDefault();
+
+            dynamicModule.reset();
+
+        });
+
+        dynamicModule.#spots.count.push(element);
+
+    }
+
+
+    resetIteration() {
+        this.#iteration = 0;
+    }
+
+    update() {
+
+        let dynamicModule = this;
+
+        let ajax = new Ajax('dynamic_module_update');
+
+        ajax.addData({
+            id: dynamicModule.#id,
+            search: dynamicModule.#search,
+            day: dynamicModule.#day,
+            checks: dynamicModule.#checks,
+            iteration: dynamicModule.#iteration,
+        });
+
+        ajax.run(function (messages) {
+
+            // Ponemos el contenido.
+            for (let i = 0; i < dynamicModule.#spots.results.length; i++) {
+
+                let currentContent = '';
+
+                if (dynamicModule.#iteration > 0) {
+                    currentContent = jQuery(dynamicModule.#spots.results[i]).html();
+                }
+
+                jQuery(dynamicModule.#spots.results[i]).html(currentContent + messages.results);
+
+            }
+
+            // Trabajamos los filtros.
+            for (let i = 0; i < dynamicModule.#spots.filters.length; i++) {
+
+                let filters = dynamicModule.#spots.filters[i];
+                let items = jQuery(filters).find('.filters__item');
+
+                // Los marcamos en todos los filtros.
+                jQuery(filters).find('.filters__item input').prop('checked', false);
+
+                for (let i = 0; i < dynamicModule.#checks.length; i++) {
+                    let check = jQuery(filters).find('.filters__item input[value="' + dynamicModule.#checks[i] + '"]');
+                    jQuery(check).prop('checked', true);
+                }
+
+                // Ocultamos los inputs que no tendrían resultados.
+                jQuery(items).find('input:not(:checked)').closest('.filters__item').addClass('filters__item--hidden');
+
+                for (let i = 0; i < messages.filters.length; i++) {
+                    jQuery(filters).find('.filters__item[data-term="' + messages.filters[i] + '"]').removeClass('filters__item--hidden');
+                }
+
+                // Ocultamos también las taxonomías si todos sus filtros están ocultos.
+                jQuery(filters).find('.filters__taxonomy').each(function () {
+
+                    jQuery(this).removeClass('filters__taxonomy--hidden');
+
+                    if (jQuery(this).find('.filters__item--hidden').length >= jQuery(this).find('.filters__item').length) {
+                        jQuery(this).addClass('filters__taxonomy--hidden');
+                    }
+
+                });
+
+            }
+
+            // Ponemos todos los search iguales.
+            for (let i = 0; i < dynamicModule.#spots.search.length; i++) {
+                jQuery(dynamicModule.#spots.search[i]).find('.search__input').val(dynamicModule.#search);
+            }
+
+            // Trabajamos los calendarios.
+            for (let i = 0; i < dynamicModule.#spots.calendar.length; i++) {
+
+                let calendar = dynamicModule.#spots.calendar[i];
+
+                // Marcamos en todos el día seleccionado.
+                jQuery(calendar).find('.calendar__day--selected').removeClass('calendar__day--selected');
+
+                let selectedDay = jQuery(calendar).find('.calendar__day--results[data-day="' + dynamicModule.#day + '"]');
+                jQuery(selectedDay).addClass('calendar__day--selected');
+
+                // Deshabilitamos días sin resultados.
+                jQuery(calendar).find('.calendar__day--results').each(function () {
+
+                    if (messages.days.includes(parseInt(jQuery(this).data('day')))) {
+                        jQuery(this).removeClass('calendar__day--results--hidden');
+                    } else {
+                        jQuery(this).addClass('calendar__day--results--hidden');
+                    }
+
+                });
+
+            }
+
+
+
+            console.log(messages.days);
+
+            // Ocultamos o mostramos los Cargar más.
+            if (messages.more) {
+
+                for (let i = 0; i < dynamicModule.#spots.more.length; i++) {
+                    jQuery(dynamicModule.#spots.more[i]).removeClass('dynamic-module--more--hidden');
+                }
+
+            } else {
+
+                for (let i = 0; i < dynamicModule.#spots.more.length; i++) {
+                    jQuery(dynamicModule.#spots.more[i]).addClass('dynamic-module--more--hidden');
+                }
+
+            }
+
+            // Volvemos al estado predeterminado.
+            dynamicModule.changeStateToDefault();
+
+
+        });
+
+
+    }
+
+
+    filter() {
+
+        this.disableInteraction();
+
+        this.resetIteration();
+
+        this.update();
+
+    }
+
+    loadMore() {
+
+        this.disableLoadMore();
+
+        this.#iteration++;
+
+        this.update();
+
+    }
+
+    reset() {
+
+        this.disableInteraction();
+
+        this.resetIteration();
+
+        this.#search = '';
+        this.#day = '';
+        this.#checks = [];
+
+        this.update();
+
+    }
+
+
+    disableInteraction() {
+
+        for (let i = 0; i < this.#spots.filters.length; i++) {
+            jQuery(this.#spots.filters[i]).addClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.search.length; i++) {
+            jQuery(this.#spots.search[i]).addClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.calendar.length; i++) {
+            jQuery(this.#spots.calendar[i]).addClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.results.length; i++) {
+            jQuery(this.#spots.results[i]).addClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.count.length; i++) {
+            jQuery(this.#spots.count[i]).addClass('dynamic-module--filtering');
+        }
+
+        this.disableLoadMore();
+
+    }
+
+    disableLoadMore() {
+
+        for (let i = 0; i < this.#spots.more.length; i++) {
+            jQuery(this.#spots.more[i]).find('.button').addClass('button--state-disabled');
+        }
+
+    }
+
+    changeStateToDefault() {
+
+        for (let i = 0; i < this.#spots.filters.length; i++) {
+            jQuery(this.#spots.filters[i]).removeClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.search.length; i++) {
+            jQuery(this.#spots.search[i]).removeClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.calendar.length; i++) {
+            jQuery(this.#spots.calendar[i]).removeClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.results.length; i++) {
+            jQuery(this.#spots.results[i]).removeClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.count.length; i++) {
+            jQuery(this.#spots.count[i]).removeClass('dynamic-module--filtering');
+        }
+
+        for (let i = 0; i < this.#spots.more.length; i++) {
+            jQuery(this.#spots.more[i]).find('.button').removeClass('button--state-disabled');
+        }
+
+    }
+
+}
+
+jQuery(document).on('ready', function () {
+
+
+    // -------------------------------------
+    // Cookies
+
+    let ajax = new Ajax('cookies');
+
+    ajax.run(function (messages) {
+
+        CookieConsent.run({
+            guiOptions: {
+                consentModal: {
+                    layout: "bar",
+                    position: "bottom",
+                    equalWeightButtons: true,
+                    flipButtons: true
+                },
+                preferencesModal: {
+                    layout: "bar",
+                    position: "right",
+                    equalWeightButtons: false,
+                    flipButtons: true
+                }
+            },
+            categories: {
+                necessary: {
+                    readOnly: true,
+                    enabled: true
+                },
+                analytics: {
+                    autoClear: {
+                        cookies: [
+                            {
+                                name: /^(_ga|_gid)/
+                            }
+                        ]
+                    }
+                },
+                ads: {}
+            },
+            language: {
+                default: "en",
+                autoDetect: "document",
+                translations: {
+                    es: {
+                        consentModal: {
+                            title: messages.title ? messages.title : 'Utilizamos cookies',
+                            description: messages.description ? messages.description : "Este sitio web utiliza cookies esenciales para garantizar su correcto funcionamiento y cookies de seguimiento para entender cómo interactúan sus usuarios y usuarias. Estas últimas solo se instalarán previo consentimiento.",
+                            acceptAllBtn: "Aceptar todo",
+                            acceptNecessaryBtn: "Rechazar todo",
+                            showPreferencesBtn: "Configurar cookies",
+                        },
+                        preferencesModal: {
+                            title: "Ajustes de cookies",
+                            acceptAllBtn: "Aceptar todo",
+                            acceptNecessaryBtn: "Rechazar todo",
+                            savePreferencesBtn: "Guardar preferencias",
+                            closeIconLabel: "Cerrar modal",
+                            serviceCounterLabel: "Servicios",
+                            sections: [
+                                {
+                                    title: "Uso de Cookies",
+                                    description: "Utilizamos cookies para garantizar las funcionalidades básicas del sitio web y mejorar la experiencia. Puedes aceptarlas o rechazarlas para cada categoría. Para más detalles sobre las cookies puedes leer nuestra política de cookies."
+                                },
+                                {
+                                    title: "Cookies Estrictamente Necesarias <span class=\"pm__badge\">Siempre Habilitado</span>",
+                                    description: "Son esenciales para el buen funcionamiento del sitio web. Sin ellas, el sitio no funcionaría correctamente.",
+                                    linkedCategory: "necessary"
+                                },
+                                {
+                                    title: "Cookies de Analítica",
+                                    description: "Permiten medir, de forma anónima, el número de visitas o la actividad. Gracias a ellas podemos mejorar constantemente tu experiencia de navegación.",
+                                    linkedCategory: "analytics"
+                                },
+                                {
+                                    title: "Cookies de Publicidad",
+                                    description: "Permiten que la publicidad que te mostremos sea personalizada y relevante para ti. Gracias a estas cookies no verás anuncios que no te interesen.",
+                                    linkedCategory: "marketing"
+                                },
+                                {
+                                    title: "Más información",
+                                    description: "Para más información sobre las cookies y como las usamos, consulta nuestra política de cookies."
+                                }
+                            ]
+                        }
+                    },
+                    eu: {
+                        consentModal: {
+                            title: messages.title ? messages.title : 'Cookieak erabiltzen ditugu',
+                            description: messages.description ? messages.description : "Webgune honek funtsezko cookieak erabiltzen ditu funtzionamendu egokia bermatzeko, bai eta segimendua egiteko cookieak ere, erabiltzaileek nola jarduten duten ulertzeko. Azken horiek aldez aurretik baimena emanda bakarrik instalatuko dira.",
+                            acceptAllBtn: "Onartu denak",
+                            acceptNecessaryBtn: "Baztertu denak",
+                            showPreferencesBtn: "Konfigurazioa",
+                        },
+                        preferencesModal: {
+                            title: "Cookie-en doikuntzak",
+                            acceptAllBtn: "Onartu denak",
+                            acceptNecessaryBtn: "Baztertu denak",
+                            savePreferencesBtn: "Gorde aldaketak",
+                            closeIconLabel: "Cerrar modal",
+                            serviceCounterLabel: "Zerbitzuak",
+                            sections: [
+                                {
+                                    title: "Cookieen erabilera",
+                                    description: "Cookieak erabiltzen ditugu web gunearen oinarrizko funtzionalitateak bermatzeko eta esperientzia hobetzeko. Kategoria bakoitzerako onartu edo baztertu ditzakezu. Cookiei buruzko xehetasun gehiago nahi izanez gero, gure cookie-politika irakur dezakezu."
+                                },
+                                {
+                                    title: "Behar-beharrezkoak <span class=\"pm__badge\">Siempre Habilitado</span>",
+                                    description: "Ezinbestekoak dira webguneak ongi funtziona dezan. Horiek gabe tokiak ez luke behar bezala funtzionatuko.",
+                                    linkedCategory: "necessary"
+                                },
+                                {
+                                    title: "Errendimendua eta analisia",
+                                    description: "Bisita-kopurua edo jarduera modu anonimoan neurtzeko aukera ematen dute. Horiei esker, zure nabigazio-esperientzia etengabe hobetu dezakegu.",
+                                    linkedCategory: "analytics"
+                                },
+                                {
+                                    title: "Publizitatea eta segmentazioa",
+                                    description: "Web gunea nola erabiltzen duzun, bisitatu dituzun orrialdeak eta klik egin duzun estekak biltzen ditu. Datu horiek guztiak anonimoak dira eta ezin dira erabili identifikatzeko.",
+                                    linkedCategory: "marketing"
+                                },
+                                {
+                                    title: "Informazio gehiago",
+                                    description: "Cookieei buruzko informazio gehiago nahi izanez gero, kontsultatu gure cookie-politika."
+                                }
+                            ]
+                        }
+                    },
+                    en: {
+                        consentModal: {
+                            title: messages.title ? messages.title : 'We use cookies',
+                            description: messages.description ? messages.description : 'This website uses essential cookies to ensure its proper operation and tracking cookies to understand how you interact with it. The latter will be set only after consent.',
+                            acceptAllBtn: "Accept all",
+                            acceptNecessaryBtn: "Reject all",
+                            showPreferencesBtn: "Let me choose",
+                        },
+                        preferencesModal: {
+                            title: "Cookie settings",
+                            acceptAllBtn: "Acept all",
+                            acceptNecessaryBtn: "Reject all",
+                            savePreferencesBtn: "Save preferences",
+                            closeIconLabel: "Close modal",
+                            serviceCounterLabel: "Services",
+                            sections: [
+                                {
+                                    title: "Cookies",
+                                    description: "We use cookies to ensure the basic functionalities of the website and to enhance your online experience. You can choose for each category to opt-in/out."
+                                },
+                                {
+                                    title: "Strictly necessary <span class=\"pm__badge\">Siempre Habilitado</span>",
+                                    description: "They are essential for the proper functioning of the website. Without them, it would not work properly.",
+                                    linkedCategory: "necessary"
+                                },
+                                {
+                                    title: "Performance and Analytics",
+                                    description: "They allow us to measure, anonymously, the number of visits or activity. Thanks to them, we can constantly improve your browsing experience.",
+                                    linkedCategory: "analytics"
+                                },
+                                {
+                                    title: "Advertisement and Targeting",
+                                    description: "They collect information about how you use the website, which pages you visited and which links you clicked on. All of the data is anonymized and cannot be used to identify you.",
+                                    linkedCategory: "marketing"
+                                },
+                                {
+                                    title: "More information",
+                                    description: "For more information about cookies and how we use them, please see our cookie policy."
+                                }
+                            ]
+                        }
+                    },
+                    pt: {
+                        consentModal: {
+                            title: messages.title ? messages.title : 'Utilizamos cookies',
+                            description: messages.description ? messages.description : 'Este sítio Web utiliza cookies essenciais para garantir o seu bom funcionamento e cookies de rastreio para compreender a forma como o utilizador interage com o mesmo. Estes últimos só serão instalados após consentimento.',
+                            acceptAllBtn: "Aceitar tudo",
+                            acceptNecessaryBtn: "Rejeitar tudo",
+                            showPreferencesBtn: "Deixem-me escolher",
+                        },
+                        preferencesModal: {
+                            title: "Definições de cookies",
+                            acceptAllBtn: "Aceitar tudo",
+                            acceptNecessaryBtn: "Rejeitar tudo",
+                            savePreferencesBtn: "Guardar preferências",
+                            closeIconLabel: "Close modal",
+                            serviceCounterLabel: "Serviços",
+                            sections: [
+                                {
+                                    title: "Cookies",
+                                    description: "Utilizamos cookies para assegurar as funcionalidades básicas do sítio Web e para melhorar a sua experiência em linha. Para cada categoria, pode optar por aceitar ou recusar.."
+                                },
+                                {
+                                    title: "Estritamente necessário <span class=\"pm__badge\">Siempre Habilitado</span>",
+                                    description: "São essenciais para o bom funcionamento do sítio Web. Sem eles, o sítio não funcionaria corretamente.",
+                                    linkedCategory: "necessary"
+                                },
+                                {
+                                    title: "Desempenho e análise",
+                                    description: "Permitem-nos medir, de forma anónima, o número de visitas ou a atividade. Graças a eles, podemos melhorar constantemente a sua experiência de navegação.",
+                                    linkedCategory: "analytics"
+                                },
+                                {
+                                    title: "Publicidade e segmentação",
+                                    description: "Recolhem informações sobre a forma como o utilizador utiliza o sítio Web, as páginas que visitou e as ligações em que clicou. Todos os dados são anónimos e não podem ser utilizados para identificar o utilizador.",
+                                    linkedCategory: "marketing"
+                                },
+                                {
+                                    title: "Mais informações",
+                                    description: "Para mais informações sobre cookies e a forma como os utilizamos, consulte a nossa política de cookies"
+                                }
+                            ]
+                        }
+                    },
+                    fr: {
+                        consentModal: {
+                            title: messages.title ? messages.title : 'Nous utilisons des cookies',
+                            description: messages.description ? messages.description : 'Ce site web utilise des cookies essentiels pour assurer son bon fonctionnement et des cookies de suivi pour comprendre comment ses utilisateurs interagissent. Ces derniers ne seront installés quavec un accord préalable.',
+                            acceptAllBtn: "Accepter tous",
+                            acceptNecessaryBtn: "Rejeter tout",
+                            showPreferencesBtn: "Configurer",
+                        },
+                        preferencesModal: {
+                            title: "Paramètres des cookies",
+                            acceptAllBtn: "Accepter tous",
+                            acceptNecessaryBtn: "Rejeter tout",
+                            savePreferencesBtn: "Sauvez",
+                            closeIconLabel: "Close modal",
+                            serviceCounterLabel: "Services",
+                            sections: [
+                                {
+                                    title: "Cookies",
+                                    description: "Nous utilisons des cookies pour assurer la fonctionnalité de base du site web et pour améliorer lexpérience. Vous pouvez les accepter ou les refuser pour chaque catégorie."
+                                },
+                                {
+                                    title: "Strictement nécessair <span class=\"pm__badge\">Siempre Habilitado</span>",
+                                    description: "Ils sont essentiels au bon fonctionnement du site web. Sans eux, le site ne fonctionnerait pas correctement.",
+                                    linkedCategory: "necessary"
+                                },
+                                {
+                                    title: "Performance et analyse",
+                                    description: "Ils permettent au site web de se souvenir des choix que vous avez faits dans le passé.",
+                                    linkedCategory: "analytics"
+                                },
+                                {
+                                    title: "Publicité et ciblage",
+                                    description: "Ils recueillent des informations sur la façon dont vous utilisez le site web, les pages que vous avez visitées et les liens sur lesquels vous avez cliqué. Toutes ces données sont anonymes et ne peuvent être utilisées pour vous identifier.",
+                                    linkedCategory: "marketing"
+                                },
+                                {
+                                    title: "Plus d'informations",
+                                    description: "Pour plus d'informations sur les cookies et la manière dont nous les utilisons, veuillez consulter notre politique en matière de cookies."
+                                }
+                            ]
+                        }
+                    },
+                }
+            },
+            disablePageInteraction: true
+        });
+
+
+    });
+
+
+    // -------------------------------------
+    // Swiper
+
+    jQuery('.slider').each(function () {
+
+        let slider = jQuery(this);
+
+        // Preparamos argumentos.
+        let args = {
+            slidesPerView: jQuery(slider).data('slides-per-view'),
+            spaceBetween: jQuery(slider).data('space-between'),
+            initialSlide: jQuery(slider).data('default'),
+            effect: jQuery(slider).data('effect'),
+            loop: jQuery(slider).hasClass('slider--loop'),
+            threshold: 10,
+        };
+
+        // Responsive para la cantidad de diapositivas.
+        if (parseInt(jQuery(slider).data('slides-per-view')) > 1) {
+
+            args = Object.assign(args, {
+                breakpoints: {
+
+                    0: {
+                        slidesPerView: 1,
+                        spaceBetween: 0,
+                    },
+
+                    981: {
+                        slidesPerView: 2,
+                        spaceBetween: jQuery(slider).data('space-between'),
+                    },
+
+                    1111: {
+                        slidesPerView: jQuery(slider).data('slides-per-view'),
+                    },
+
+                },
+            });
+
+        }
+
+        // Para el efecto fade hay que añadir esto para que funcione.
+        if (args.effect === 'fade') {
+
+            args = Object.assign(args, {
+                fadeEffect: {
+                    crossFade: true,
+                },
+            });
+
+        }
+
+        // Paginación / navegación.
+        if (jQuery(slider).hasClass('slider--nav')) {
+
+            args = Object.assign(args, {
+                pagination: {
+                    el: jQuery(slider).find('.swiper-pagination')[0],
+                    type: 'bullets',
+                    clickable: true
+                }
+            });
+
+        }
+
+        // Flechas.
+        if (jQuery(slider).hasClass('slider--arrows')) {
+
+            args = Object.assign(args, {
+                navigation: {
+                    nextEl: jQuery(slider).find('.swiper-button-next')[0],
+                    prevEl: jQuery(slider).find('.swiper-button-prev')[0],
+                }
+            });
+
+        }
+
+        // Autoplay.
+        if (jQuery(slider).data('autoplay')) {
+
+            args = Object.assign(args, {
+                autoplay: {
+                    delay: jQuery(slider).data('autoplay'),
+                }
+            });
+
+        }
+
+        // Crear.
+        let swiper = new Swiper(jQuery(slider).children('.swiper')[0], args);
+
+    });
+
+
+    // -------------------------------------
+    // Acordeones
+
+    jQuery('.accordion').each(function () {
+
+        let accordion = jQuery(this);
+
+        // Abrir y cerrar.
+        jQuery(accordion).find('.accordion__title').click(function () {
+
+            if (!jQuery(accordion).hasClass('accordion--displayed')) {
+                jQuery(accordion).addClass('accordion--displayed');
+            } else {
+                jQuery(accordion).removeClass('accordion--displayed');
+            }
+
+        });
+
+    });
+
+
+    // -------------------------------------
+    // Botones.
+
+    jQuery('.button').click(function (e) {
+
+        // Bloquear clicks de botones disabled.
+        if (jQuery(this).hasClass('button--state-disabled')) {
+            e.preventDefault();
+        }
+
+    });
+
+
+    // -------------------------------------
+    // Anclas especiales
+
+    // Tabs, Pop Ups.
+    function urlHashControl(e) {
+
+        let anchor = window.location.hash;
+
+        if (jQuery(anchor).length) {
+
+            if (jQuery(anchor).hasClass('tab')) {
+                jQuery(anchor).parent().children('.tab').removeClass('tab--displayed');
+                jQuery(anchor).addClass('tab--displayed');
+            }
+
+            if (jQuery(anchor).hasClass('popup')) {
+                jQuery('.popup').removeClass('popup--displayed');
+                jQuery(anchor).addClass('popup--displayed');
+            }
+
+        }
+
+    }
+
+    window.onhashchange = urlHashControl;
+    urlHashControl();
+
+
+    // -------------------------------------
+    // Campos de búsqueda
+
+    jQuery('.search').each(function () {
+
+        let search = jQuery(this);
+
+        // Borrar contenido al clicar en la X.
+        jQuery(search).find('.search__icon--delete').click(function () {
+
+            let input = jQuery(search).find('.search__input');
+
+            jQuery(input).val('');
+            jQuery(input).focus();
+
+            jQuery(input).trigger('input');
+
+        });
+
+    });
+
+
+    // -------------------------------------
+    // Popup
+
+    // Cerrar popups.
+    jQuery('.popup__close').click(function () {
+        history.replaceState('', document.title, window.location.pathname);
+        jQuery('.popup').removeClass('popup--displayed');
+    });
+
+
+    // -------------------------------------
+    // Consultas
+
+    let dynamicModules = [];
+
+    jQuery('.dynamic-module').each(function () {
+
+        let id = parseInt(jQuery(this).data('id'));
+
+        // Creamos el objeto si es una nueva consulta que no nos hemos encontrado hasta ahora.
+        if (typeof dynamicModules[id] === 'undefined') {
+            dynamicModules[id] = new DynamicModule(id);
+        }
+
+        let dynamicModule = dynamicModules[id];
+
+        if (jQuery(this).hasClass('dynamic-module--results')) {
+            dynamicModule.addResultsSpot(this);
+        } else if (jQuery(this).hasClass('dynamic-module--more')) {
+            dynamicModule.addMoreSpot(this);
+        } else if (jQuery(this).hasClass('dynamic-module--filters')) {
+            dynamicModule.addFiltersSpot(this);
+        } else if (jQuery(this).hasClass('dynamic-module--search')) {
+            dynamicModule.addSearchSpot(this);
+        } else if (jQuery(this).hasClass('dynamic-module--calendar')) {
+            dynamicModule.addCalendarSpot(this);
+        } else if (jQuery(this).hasClass('dynamic-module--count')) {
+            dynamicModule.addCountSpot(this);
+        }
+
+    });
+
+
+
+    // -------------------------------------
+    // Position
+
+    // Recalcular top para que 0 sea al final del header.
+    jQuery(window).on('resize load', function () {
+
+        let offset = 0;
+
+        jQuery('.offset > .position--sticky').each(function () {
+            offset += parseInt(jQuery(this).outerHeight(true));
+        });
+
+        jQuery('body > .position--sticky').each(function () {
+            offset += parseInt(jQuery(this).outerHeight(true));
+        });
+
+        jQuery('.position--sticky').each(function () {
+
+            let element = jQuery(this);
+            let top = jQuery(element).data('top');
+
+            if (top !== undefined) {
+                jQuery(element).css('top', offset + parseInt(top));
+            }
+
+        });
+
+    });
+
+
+    // -------------------------------------
+    // Menú ancla
+
+    jQuery(window).on('scroll resize load', function () {
+
+        let scroll = parseInt(jQuery(window).scrollTop());
+
+        jQuery('.anchor-menu a').each(function () {
+
+            let anchor = jQuery(this).attr('href');
+
+            let top = parseInt(jQuery(anchor).offset().top) - 250;
+            let bottom = top + parseInt(jQuery(anchor).outerHeight());
+
+            if (scroll >= top && scroll <= bottom) {
+                jQuery(this).addClass('anchor-menu__current');
+            } else {
+                jQuery(this).removeClass('anchor-menu__current');
+            }
+
+        });
+
+    });
+
+
+    // -------------------------------------
+    // Switchers
+
+    jQuery('.switcher__item').click(function () {
+
+        let switcher = jQuery(this).parent();
+
+        jQuery(switcher).children().removeClass('switcher__item--active');
+        jQuery(this).addClass('switcher__item--active');
+
+    });
+
+
+    // -------------------------------------
+    // Header
+
+    jQuery('.header').each(function () {
+
+        let body = jQuery('body');
+        let header = jQuery(this);
+
+        // Abrir y cerrar menú hamburguesa.
+        jQuery(header).find('.header__hamburguer').click(function () {
+
+            if (jQuery(body).hasClass('header--open')) {
+                jQuery(body).removeClass('header--open');
+                jQuery(body).addClass('header--closed');
+            } else {
+                jQuery(body).addClass('header--open');
+                jQuery(body).removeClass('header--closed');
+            }
+
+        });
+
+    });
+
+    // Controlar scroll que hace el usuario.
+    jQuery(window).on('scroll resize load', function () {
+
+        let body = jQuery('body');
+
+        if (jQuery(window).scrollTop() < 20) {
+            jQuery(body).addClass('scroll--top');
+            jQuery(body).removeClass('scroll--scrolled');
+        } else {
+            jQuery(body).addClass('scroll--scrolled');
+            jQuery(body).removeClass('scroll--top');
+        }
+
+    });
+
+
+    // -------------------------------------
+    // Menu Mobile
+    jQuery(window).on('scroll resize load', function () {
+
+        if (jQuery(window).width() < 1200) {
+
+
+            jQuery('.menu__item--has-children > a').on('click', function (e) {
+                e.preventDefault();
+
+                jQuery('.menu__item--has-children').each(function () {
+                    jQuery(this).removeClass('active');
+                });
+
+                jQuery(this).parent().addClass('active');
+
+            });
+
+        }
+    });
+
+
+    // -------------------------------------
+    // Parallax effect
+    var onScroll = function () {
+        var scrollTop = jQuery(this).scrollTop();
+        jQuery('.tidy--fit-cover.parallax').each(function (index, elem) {
+            var elem = jQuery(elem);
+            elem.find('img').css('top', scrollTop - elem.offset().top);
+        });
+    };
+
+    if (screen.width > 1100) {
+        onScroll.apply(window);
+        jQuery(window).on('scroll', onScroll);
+    }
+
+
+
+
+    // TODO Swing.
+
+    // -------------------------------------
+    // Swing
+
+    /*
+    function swing () {
+
+        jQuery(".swing").each(function () {
+
+            if (jQuery(this).offset().top < jQuery(window).scrollTop() + jQuery(window).height() - 40) {
+                jQuery(this).addClass('swing--true');
+                jQuery(this).removeClass('swing--false');
+            } else {
+                jQuery(this).addClass('swing--false');
+                jQuery(this).removeClass('swing--true');
+            }
+
+        });
+
+    }
+
+    swing();
+
+
+
+    jQuery(window).scroll(function () {
+
+        swing();
+
+    });
+
+    jQuery(window).resize(function () {
+
+        swing();
+
+    });
+    */
+
+});

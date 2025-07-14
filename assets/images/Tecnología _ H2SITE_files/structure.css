@@ -1,0 +1,3148 @@
+/* ---------------------------------------- */
+/* Predefinidos */
+
+/* Variables */
+:root {
+    --breakpoint-xxs: 320px;
+    --breakpoint-xs: 570px;
+    --breakpoint-s: 980px;
+    --breakpoint-m: 1110px;
+    --breakpoint-l: 1440px;
+}
+
+/* Limpieza */
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+}
+
+a {
+    color: inherit;
+}
+
+figure {
+    margin: 0;
+}
+
+p:empty {
+    display: none;
+}
+
+/* Antialiasing */
+body,
+input,
+textarea,
+select,
+button {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Apariencia por defecto de campos de formulario */
+input,
+textarea,
+select,
+button {
+    appearance: none;
+    background: none;
+    outline: none;
+    border: none;
+}
+
+/* Barra de WordPress */
+#wpadminbar {
+    top: auto;
+    bottom: 0;
+    opacity: 0.5;
+    transition: 0.5s;
+}
+
+#wpadminbar:hover {
+    opacity: 1;
+}
+
+
+/* ---------------------------------- */
+/* Scroll */
+
+html {
+    scroll-padding-top: 200px;
+}
+
+
+/* ---------------------------------------- */
+/* Mostrar y ocultar elementos */
+
+@media (max-width: 1440px) {
+
+    .hide--l {
+        display: none !important;
+    }
+
+}
+
+@media (max-width: 1110px) {
+
+    .hide--m {
+        display: none !important;
+    }
+
+}
+
+@media (max-width: 980px) {
+
+    .hide--s {
+        display: none !important;
+    }
+
+}
+
+@media (max-width: 570px) {
+
+    .hide--xs {
+        display: none !important;
+    }
+
+}
+
+@media (max-width: 320px) {
+
+    .hide--xxs {
+        display: none !important;
+    }
+
+}
+
+@media (min-width: 1441px) {
+
+    .show--l {
+        display: none !important;
+    }
+
+}
+
+@media (min-width: 1111px) {
+
+    .show--m {
+        display: none !important;
+    }
+
+}
+
+@media (min-width: 981px) {
+
+    .show--s {
+        display: none !important;
+    }
+
+}
+
+@media (min-width: 571px) {
+
+    .show--xs {
+        display: none !important;
+    }
+
+}
+
+@media (min-width: 321px) {
+
+    .show--xxs {
+        display: none !important;
+    }
+
+}
+
+
+/* ---------------------------------------- */
+/* Posicionamiento */
+
+.position {
+    top: 0;
+}
+
+/* Posición */
+.position--relative {
+    position: relative;
+}
+
+.position--absolute {
+    position: absolute;
+    width: 100%;
+}
+
+.position--sticky {
+    position: sticky;
+    width: 100%;
+}
+
+.position--fixed {
+    position: fixed;
+    width: 100%;
+}
+
+/* Tamaño */
+.position--fullscreen {
+    width: 100%;
+    height: 100%;
+    display: block;
+    top: 0;
+    left: 0;
+}
+
+/* Z-index */
+.position--zindex-100 {
+    z-index: 100;
+}
+
+.position--zindex-200 {
+    z-index: 200;
+}
+
+.position--zindex-300 {
+    z-index: 300;
+}
+
+.position--zindex-400 {
+    z-index: 400;
+}
+
+.position--zindex-500 {
+    z-index: 500;
+}
+
+.position--zindex-600 {
+    z-index: 600;
+}
+
+.position--zindex-700 {
+    z-index: 700;
+}
+
+.position--zindex-800 {
+    z-index: 800;
+}
+
+.position--zindex-900 {
+    z-index: 900;
+}
+
+.position--zindex-1000 {
+    z-index: 1000;
+}
+
+
+/* ---------------------------------------- */
+/* Section */
+
+.section {
+    position: relative;
+    width: 100%;
+}
+
+/* Margen */
+.section--margin-none {
+    margin-block: 0;
+}
+
+.section--margin-s {
+    margin-block: clamp(60px, 10vw, 100px);
+}
+
+.section--margin-m {
+    margin-block: clamp(80px, 12vw, 150px);
+}
+
+.section--margin-l {
+    margin-block: clamp(100px, 14vw, 250px);
+}
+
+.section--margin-top-none {
+    margin-top: 0;
+}
+
+.section--margin-top-s {
+    margin-top: clamp(60px, 10vw, 100px);
+}
+
+.section--margin-top-m {
+    margin-top: clamp(80px, 12vw, 150px);
+}
+
+.section--margin-top-l {
+    margin-top: clamp(100px, 14vw, 250px);
+}
+
+.section--margin-bottom-none {
+    margin-bottom: 0;
+}
+
+.section--margin-bottom-s {
+    margin-bottom: clamp(60px, 10vw, 100px);
+}
+
+.section--margin-bottom-m {
+    margin-bottom: clamp(80px, 12vw, 150px);
+}
+
+.section--margin-bottom-l {
+    margin-bottom: clamp(100px, 14vw, 250px);
+}
+
+/* Relleno */
+.section--padding-none {
+    padding-block: 0;
+}
+
+.section--padding-s {
+    padding-block: clamp(60px, 10vw, 100px);
+}
+
+.section--padding-m {
+    padding-block: clamp(80px, 12vw, 150px);
+}
+
+.section--padding-l {
+    padding-block: clamp(100px, 14vw, 250px);
+}
+
+.section--padding-top-none {
+    padding-top: 0;
+}
+
+.section--padding-top-s {
+    padding-top: clamp(60px, 10vw, 100px);
+}
+
+.section--padding-top-m {
+    padding-top: clamp(80px, 12vw, 150px);
+}
+
+.section--padding-top-l {
+    padding-top: clamp(100px, 14vw, 250px);
+}
+
+.section--padding-bottom-none {
+    padding-bottom: 0;
+}
+
+.section--padding-bottom-s {
+    padding-bottom: clamp(60px, 10vw, 100px);
+}
+
+.section--padding-bottom-m {
+    padding-bottom: clamp(80px, 12vw, 150px);
+}
+
+.section--padding-bottom-l {
+    padding-bottom: clamp(100px, 14vw, 250px);
+}
+
+/* Ajuste para que funcionen los fondos */
+.section>.background {
+    position: static;
+}
+
+/* Padding-top obligatorio en primera sección cuando tiene header transparente */
+@media (max-width: 980px) {
+
+    .offset--transparent+main>*:first-child .section--padding-s.section--padding-top-default,
+    .offset--transparent+main>*:first-child .section--padding-m.section--padding-top-default,
+    .offset--transparent+main>*:first-child .section--padding-l.section--padding-top-default,
+    .offset--transparent+main>*:first-child .section--padding-top-s,
+    .offset--transparent+main>*:first-child .section--padding-top-m,
+    .offset--transparent+main>*:first-child .section--padding-top-l {
+        padding-top: 160px;
+    }
+
+}
+
+
+/* ---------------------------------------- */
+/* Fondo */
+
+.background {
+    position: relative;
+}
+
+.background>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Imagen o vídeo */
+.background__wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+
+/* ---------------------------------------- */
+/* Contenedor */
+
+.container {
+    margin-inline: auto;
+    padding-inline: 0;
+    width: 100%;
+}
+
+.container+.container {
+    margin-top: clamp(50px, 7vw, 60px);
+}
+
+/* Anchura */
+.container--full {
+    padding-inline: 12px;
+}
+
+.container--l {
+    padding-inline: 12px;
+    width: min(100%, var(--breakpoint-l));
+}
+
+.container--m {
+    padding-inline: 12px;
+    width: min(100%, var(--breakpoint-m));
+}
+
+.container--s {
+    padding-inline: 12px;
+    width: min(100%, var(--breakpoint-s));
+}
+
+.container--xs {
+    padding-inline: 12px;
+    width: min(100%, var(--breakpoint-xs));
+}
+
+.container--xxs {
+    padding-inline: 12px;
+    width: min(100%, var(--breakpoint-xxs));
+}
+
+@media (max-width: 570px) {
+
+    .container--full {
+        padding-inline: 8px;
+    }
+
+    .container--l {
+        padding-inline: 8px;
+    }
+
+    .container--m {
+        padding-inline: 8px;
+    }
+
+    .container--s {
+        padding-inline: 8px;
+    }
+
+    .container--xs {
+        padding-inline: 8px;
+    }
+
+    .container--xxs {
+        padding-inline: 8px;
+    }
+
+}
+
+
+/* ---------------------------------------- */
+/* Grid */
+
+.grid {
+    display: grid;
+    width: 100%;
+}
+
+/* Columnas */
+.grid--cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid--cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid--cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid--cols-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.grid--cols-6 {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+@media (max-width: 1440px) {
+
+    .grid--cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid--cols-5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid--cols-6 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+@media (max-width: 1110px) {
+
+    .grid--cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--cols-6 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 980px) {
+
+    .grid--cols-2 {
+        grid-template-columns: none;
+    }
+
+    .grid--cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--cols-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--cols-6 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 570px) {
+
+    .grid--cols-3 {
+        grid-template-columns: none;
+    }
+
+    .grid--cols-4 {
+        grid-template-columns: none;
+    }
+
+    .grid--cols-5 {
+        grid-template-columns: none;
+    }
+
+    .grid--cols-6 {
+        grid-template-columns: none;
+    }
+
+}
+
+/* Separación entre filas */
+.grid--rows-gap-10 {
+    row-gap: 10px;
+}
+
+.grid--rows-gap-20 {
+    row-gap: 20px;
+}
+
+.grid--rows-gap-30 {
+    row-gap: 30px;
+}
+
+.grid--rows-gap-40 {
+    row-gap: 40px;
+}
+
+.grid--rows-gap-50 {
+    row-gap: 50px;
+}
+
+.grid--rows-gap-60 {
+    row-gap: clamp(50px, 8vw, 60px);
+}
+
+.grid--rows-gap-70 {
+    row-gap: clamp(50px, 8vw, 70px);
+}
+
+.grid--rows-gap-80 {
+    row-gap: clamp(50px, 8vw, 80px);
+}
+
+.grid--rows-gap-90 {
+    row-gap: clamp(50px, 8vw, 90px);
+}
+
+.grid--rows-gap-100 {
+    row-gap: clamp(60px, 9vw, 100px);
+}
+
+.grid--rows-gap-110 {
+    row-gap: clamp(60px, 9vw, 110px);
+}
+
+.grid--rows-gap-120 {
+    row-gap: clamp(60px, 9vw, 120px);
+}
+
+.grid--rows-gap-130 {
+    row-gap: clamp(60px, 9vw, 130px);
+}
+
+.grid--rows-gap-140 {
+    row-gap: clamp(70px, 10vw, 140px);
+}
+
+.grid--rows-gap-150 {
+    row-gap: clamp(70px, 10vw, 150px);
+}
+
+.grid--rows-gap-160 {
+    row-gap: clamp(70px, 10vw, 160px);
+}
+
+.grid--rows-gap-170 {
+    row-gap: clamp(70px, 10vw, 170px);
+}
+
+.grid--rows-gap-180 {
+    row-gap: clamp(80px, 11vw, 180px);
+}
+
+.grid--rows-gap-190 {
+    row-gap: clamp(80px, 11vw, 190px);
+}
+
+.grid--rows-gap-200 {
+    row-gap: clamp(80px, 11vw, 200px);
+}
+
+.grid--rows-gap-210 {
+    row-gap: clamp(80px, 11vw, 210px);
+}
+
+.grid--rows-gap-220 {
+    row-gap: clamp(90px, 12vw, 220px);
+}
+
+.grid--rows-gap-230 {
+    row-gap: clamp(90px, 12vw, 230px);
+}
+
+.grid--rows-gap-240 {
+    row-gap: clamp(90px, 12vw, 240px);
+}
+
+.grid--rows-gap-250 {
+    row-gap: clamp(90px, 12vw, 250px);
+}
+
+/* Separación entre columnas */
+.grid--cols-gap-10 {
+    column-gap: 10px;
+}
+
+.grid--cols-gap-20 {
+    column-gap: 20px;
+}
+
+.grid--cols-gap-30 {
+    column-gap: clamp(20px, 1vw, 30px);
+}
+
+.grid--cols-gap-40 {
+    column-gap: clamp(20px, 2vw, 40px);
+}
+
+.grid--cols-gap-50 {
+    column-gap: clamp(20px, 2vw, 50px);
+}
+
+.grid--cols-gap-60 {
+    column-gap: clamp(20px, 3vw, 60px);
+}
+
+.grid--cols-gap-70 {
+    column-gap: clamp(20px, 3vw, 70px);
+}
+
+.grid--cols-gap-80 {
+    column-gap: clamp(20px, 4vw, 80px);
+}
+
+.grid--cols-gap-90 {
+    column-gap: clamp(20px, 4vw, 90px);
+}
+
+.grid--cols-gap-100 {
+    column-gap: clamp(20px, 5vw, 100px);
+}
+
+.grid--cols-gap-110 {
+    column-gap: clamp(20px, 5vw, 110px);
+}
+
+.grid--cols-gap-120 {
+    column-gap: clamp(20px, 6vw, 120px);
+}
+
+.grid--cols-gap-130 {
+    column-gap: clamp(20px, 6vw, 130px);
+}
+
+.grid--cols-gap-140 {
+    column-gap: clamp(20px, 7vw, 140px);
+}
+
+.grid--cols-gap-150 {
+    column-gap: clamp(20px, 7vw, 150px);
+}
+
+.grid--cols-gap-160 {
+    column-gap: clamp(20px, 8vw, 160px);
+}
+
+.grid--cols-gap-170 {
+    column-gap: clamp(20px, 8vw, 170px);
+}
+
+.grid--cols-gap-180 {
+    column-gap: clamp(20px, 9vw, 180px);
+}
+
+.grid--cols-gap-190 {
+    column-gap: clamp(20px, 9vw, 190px);
+}
+
+.grid--cols-gap-200 {
+    column-gap: clamp(20px, 10vw, 200px);
+}
+
+.grid--cols-gap-210 {
+    column-gap: clamp(20px, 10vw, 210px);
+}
+
+.grid--cols-gap-220 {
+    column-gap: clamp(20px, 11vw, 220px);
+}
+
+.grid--cols-gap-230 {
+    column-gap: clamp(20px, 11vw, 230px);
+}
+
+.grid--cols-gap-240 {
+    column-gap: clamp(20px, 12vw, 240px);
+}
+
+.grid--cols-gap-250 {
+    column-gap: clamp(20px, 12vw, 250px);
+}
+
+/* Alineación */
+.grid--valign-top {
+    align-items: flex-start;
+}
+
+.grid--valign-middle {
+    align-items: center;
+}
+
+.grid--valign-bottom {
+    align-items: flex-end;
+}
+
+/* Opciones para mobile */
+@media (max-width: 570px) {
+
+    .grid--mobile-columns {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--mobile-invert {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+}
+
+
+/* ---------------------------------------- */
+/* Flex */
+
+.flex,
+.wpforms-field-pagebreak>div {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+/* Dirección */
+.flex--direction-row {
+    flex-direction: row;
+}
+
+.flex--direction-column {
+    flex-direction: column;
+}
+
+/* Distribución */
+.flex--gap-60 {
+    gap: clamp(40px, 4.5vw, 70px);
+}
+
+.flex--gap-50 {
+    gap: clamp(25px, 4vw, 50px);
+}
+
+.flex--gap-40 {
+    gap: clamp(20px, 4vw, 40px);
+}
+
+.flex--gap-30 {
+    gap: clamp(15px, 4vw, 30px);
+}
+
+.flex--gap-20 {
+    gap: clamp(10px, 4vw, 20px);
+}
+
+.flex--gap-10,
+.wpforms-field-pagebreak>div {
+    gap: clamp(5px, 4vw, 10px);
+}
+
+/* Alineación */
+.flex--align-left {
+    justify-content: flex-start;
+}
+
+.flex--align-center {
+    justify-content: center;
+}
+
+.flex--align-right {
+    justify-content: flex-end;
+}
+
+.flex--align-justify,
+.wpforms-field-pagebreak>div {
+    justify-content: space-between;
+}
+
+/* Alineación vertical */
+.flex--valign-top {
+    align-items: flex-start;
+}
+
+.flex--valign-middle {
+    align-items: center;
+}
+
+.flex--valign-bottom {
+    align-items: flex-end;
+}
+
+.flex--valign-middle.flex--direction-row {
+    text-align: center;
+}
+
+/* Altura completa */
+/* TODO Quitar el nowrap de aquí y añadirles la clase .flex--nowrap */
+.flex--fullheight {
+    height: 100%;
+    flex-wrap: nowrap;
+}
+
+/* Wrap */
+/* TODO En el componente de ACF de flex crear un campo para controlar esto */
+.flex--nowrap {
+    flex-wrap: nowrap;
+}
+
+
+
+/* ---------------------------------------- */
+/* Caja */
+
+.box {
+    position: relative;
+}
+
+/* Sombra */
+.box--shadow-1 {
+    box-shadow: 0 0 6px 0 rgb(0 0 0 / 5%);
+}
+
+.box--shadow-2 {
+    box-shadow: 0 0 7px 0 rgb(0 0 0 / 10%);
+}
+
+.box--shadow-3 {
+    box-shadow: 0 0 8px 0 rgb(0 0 0 / 15%);
+}
+
+.box--shadow-4 {
+    box-shadow: 0 0 9px 0 rgb(0 0 0 / 20%);
+}
+
+.box--shadow-5 {
+    box-shadow: 0 0 10px 1px rgb(0 0 0 / 25%);
+}
+
+.box--shadow-6 {
+    box-shadow: 0 0 11px 1px rgb(0 0 0 / 30%);
+}
+
+.box--shadow-7 {
+    box-shadow: 0 0 12px 1px rgb(0 0 0 / 35%);
+}
+
+.box--shadow-8 {
+    box-shadow: 0 0 13px 2px rgb(0 0 0 / 40%);
+}
+
+.box--shadow-9 {
+    box-shadow: 0 0 14px 2px rgb(0 0 0 / 45%);
+}
+
+.box--shadow-10 {
+    box-shadow: 0 0 15px 2px rgb(0 0 0 / 50%);
+}
+
+/* Bordes redondeados */
+.box--border-radius-5 {
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.box--border-radius-10 {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.box--border-radius-15 {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.box--border-radius-20 {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.box--border-radius-25 {
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.box--border-radius-30 {
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.box--border-radius-35 {
+    border-radius: 35px;
+    overflow: hidden;
+}
+
+.box--border-radius-40 {
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+.box--border-radius-45 {
+    border-radius: 45px;
+    overflow: hidden;
+}
+
+.box--border-radius-50 {
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.box--border-radius-55 {
+    border-radius: 55px;
+    overflow: hidden;
+}
+
+.box--border-radius-60 {
+    border-radius: 60px;
+    overflow: hidden;
+}
+
+.box--border-radius-65 {
+    border-radius: 65px;
+    overflow: hidden;
+}
+
+.box--border-radius-70 {
+    border-radius: 70px;
+    overflow: hidden;
+}
+
+.box--border-radius-75 {
+    border-radius: 75px;
+    overflow: hidden;
+}
+
+.box--border-radius-80 {
+    border-radius: 80px;
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------- */
+/* Relleno */
+
+/* Horizontal */
+.padding--horizontal-5 {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.padding--horizontal-10 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.padding--horizontal-15 {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.padding--horizontal-20 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.padding--horizontal-25 {
+    padding-top: clamp(20px, 3vw, 25px);
+    padding-bottom: clamp(20px, 3vw, 25px);
+}
+
+.padding--horizontal-30 {
+    padding-top: clamp(20px, 3vw, 30px);
+    padding-bottom: clamp(20px, 3vw, 30px);
+}
+
+.padding--horizontal-35 {
+    padding-top: clamp(25px, 3vw, 35px);
+    padding-bottom: clamp(25px, 3vw, 35px);
+}
+
+.padding--horizontal-40 {
+    padding-top: clamp(25px, 4vw, 40px);
+    padding-bottom: clamp(25px, 4vw, 40px);
+}
+
+.padding--horizontal-45 {
+    padding-top: clamp(30px, 4vw, 45px);
+    padding-bottom: clamp(30px, 4vw, 45px);
+}
+
+.padding--horizontal-50 {
+    padding-top: clamp(30px, 4vw, 50px);
+    padding-bottom: clamp(30px, 4vw, 50px);
+}
+
+.padding--horizontal-55 {
+    padding-top: clamp(35px, 5vw, 55px);
+    padding-bottom: clamp(35px, 5vw, 55px);
+}
+
+.padding--horizontal-60 {
+    padding-top: clamp(35px, 5vw, 60px);
+    padding-bottom: clamp(35px, 5vw, 60px);
+}
+
+.padding--horizontal-65 {
+    padding-top: clamp(35px, 5vw, 65px);
+    padding-bottom: clamp(35px, 5vw, 65px);
+}
+
+.padding--horizontal-70 {
+    padding-top: clamp(40px, 6vw, 70px);
+    padding-bottom: clamp(40px, 6vw, 70px);
+}
+
+.padding--horizontal-75 {
+    padding-top: clamp(40px, 6vw, 75px);
+    padding-bottom: clamp(40px, 6vw, 75px);
+}
+
+.padding--horizontal-80 {
+    padding-top: clamp(40px, 6vw, 80px);
+    padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+/* Vertical */
+.padding--vertical-5 {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.padding--vertical-10 {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.padding--vertical-15 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.padding--vertical-20 {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.padding--vertical-25 {
+    padding-left: clamp(20px, 3vw, 25px);
+    padding-right: clamp(20px, 3vw, 25px);
+}
+
+.padding--vertical-30 {
+    padding-left: clamp(20px, 3vw, 30px);
+    padding-right: clamp(20px, 3vw, 30px);
+}
+
+.padding--vertical-35 {
+    padding-left: clamp(25px, 3vw, 35px);
+    padding-right: clamp(25px, 3vw, 35px);
+}
+
+.padding--vertical-40 {
+    padding-left: clamp(25px, 4vw, 40px);
+    padding-right: clamp(25px, 4vw, 40px);
+}
+
+.padding--vertical-45 {
+    padding-left: clamp(30px, 4vw, 45px);
+    padding-right: clamp(30px, 4vw, 45px);
+}
+
+.padding--vertical-50 {
+    padding-left: clamp(30px, 4vw, 50px);
+    padding-right: clamp(30px, 4vw, 50px);
+}
+
+.padding--vertical-55 {
+    padding-left: clamp(35px, 5vw, 55px);
+    padding-right: clamp(35px, 5vw, 55px);
+}
+
+.padding--vertical-60 {
+    padding-left: clamp(35px, 5vw, 60px);
+    padding-right: clamp(35px, 5vw, 60px);
+}
+
+.padding--vertical-65 {
+    padding-left: clamp(35px, 5vw, 65px);
+    padding-right: clamp(35px, 5vw, 65px);
+}
+
+.padding--vertical-70 {
+    padding-left: clamp(40px, 6vw, 70px);
+    padding-right: clamp(40px, 6vw, 70px);
+}
+
+.padding--vertical-75 {
+    padding-left: clamp(40px, 6vw, 75px);
+    padding-right: clamp(40px, 6vw, 75px);
+}
+
+.padding--vertical-80 {
+    padding-left: clamp(40px, 6vw, 80px);
+    padding-right: clamp(40px, 6vw, 80px);
+}
+
+
+/* ---------------------------------------- */
+/* Superponer */
+
+/* Arriba */
+.overlap--top-50 {
+    margin-top: -50px;
+}
+
+.overlap--top-100 {
+    margin-top: -100px;
+}
+
+.overlap--top-150 {
+    margin-top: -150px;
+}
+
+.overlap--top-200 {
+    margin-top: -200px;
+}
+
+.overlap--top-250 {
+    margin-top: -250px;
+}
+
+.overlap--top-300 {
+    margin-top: -300px;
+}
+
+.overlap--top-350 {
+    margin-top: -350px;
+}
+
+.overlap--top-400 {
+    margin-top: -400px;
+}
+
+.overlap--top-450 {
+    margin-top: -450px;
+}
+
+.overlap--top-500 {
+    margin-top: -500px;
+}
+
+/* Abajo */
+.overlap--bottom-50 {
+    margin-bottom: -50px;
+}
+
+.overlap--bottom-100 {
+    margin-bottom: -100px;
+}
+
+.overlap--bottom-150 {
+    margin-bottom: -150px;
+}
+
+.overlap--bottom-200 {
+    margin-bottom: -200px;
+}
+
+.overlap--bottom-250 {
+    margin-bottom: -250px;
+}
+
+.overlap--bottom-300 {
+    margin-bottom: -300px;
+}
+
+.overlap--bottom-350 {
+    margin-bottom: -350px;
+}
+
+.overlap--bottom-400 {
+    margin-bottom: -400px;
+}
+
+.overlap--bottom-450 {
+    margin-bottom: -450px;
+}
+
+.overlap--bottom-500 {
+    margin-bottom: -500px;
+}
+
+@media (max-width: 980px) {
+
+    .overlap--top-150 {
+        margin-top: -100px;
+    }
+
+    .overlap--top-200 {
+        margin-top: -100px;
+    }
+
+    .overlap--top-250 {
+        margin-top: -150px;
+    }
+
+    .overlap--top-300 {
+        margin-top: -150px;
+    }
+
+    .overlap--top-350 {
+        margin-top: -200px;
+    }
+
+    .overlap--top-400 {
+        margin-top: -200px;
+    }
+
+    .overlap--top-450 {
+        margin-top: -250px;
+    }
+
+    .overlap--top-500 {
+        margin-top: -300px;
+    }
+
+    .overlap--bottom-150 {
+        margin-bottom: -100px;
+    }
+
+    .overlap--bottom-200 {
+        margin-bottom: -100px;
+    }
+
+    .overlap--bottom-250 {
+        margin-bottom: -150px;
+    }
+
+    .overlap--bottom-300 {
+        margin-bottom: -150px;
+    }
+
+    .overlap--bottom-350 {
+        margin-bottom: -200px;
+    }
+
+    .overlap--bottom-400 {
+        margin-bottom: -200px;
+    }
+
+    .overlap--bottom-450 {
+        margin-bottom: -250px;
+    }
+
+    .overlap--bottom-500 {
+        margin-bottom: -300px;
+    }
+
+}
+
+@media (max-width: 570px) {
+
+    .overlap {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+}
+
+
+/* ---------------------------------------- */
+/* Botones */
+
+.button,
+.wpforms-submit,
+.wpforms-page-button,
+.hs-button {
+    display: inline-flex;
+    cursor: pointer;
+    transition: 0.15s;
+    line-height: 1;
+    text-align: center;
+    align-items: center;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    white-space: nowrap;
+}
+
+/* Iconos */
+.button>.button__icon--left {
+    margin-left: 0 !important;
+}
+
+.button>.button__icon--right {
+    margin-right: 0 !important;
+}
+
+/* Anotación */
+.buttons__item__annotation {
+    display: block;
+    margin-top: 10px;
+}
+
+
+
+/* ---------------------------------- */
+/* Formularios */
+
+.form {
+    width: 100%;
+}
+
+.form--wpforms .wpforms-container {
+    margin: 0;
+}
+
+/* Espacio entre campos */
+.form--wpforms .wpforms-field,
+.form--hubspot .hs-form-field {
+    padding: 0 !important;
+    margin-bottom: 16px;
+}
+
+.form--wpforms .wpforms-field:last-child {
+    margin-bottom: 0;
+}
+
+/* Espacio respecto a CTAs */
+.form--wpforms .wpforms-submit-container,
+.form--wpforms .wpforms-field-pagebreak,
+.form--hubspot .hs_submit {
+    margin-top: 35px;
+    padding: 0 !important;
+}
+
+/* Limpiar campos */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="radio"],
+input[type="checkbox"],
+input[type="number"],
+textarea,
+select {
+    border: 1px solid;
+}
+
+/* Campos de texto y select */
+.form input[type="text"],
+.form input[type="password"],
+.form input[type="email"],
+.form input[type="tel"],
+.form input[type="number"],
+.form textarea,
+.form select {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.form textarea {
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 70px;
+    max-height: 350px;
+}
+
+/* Select */
+select {
+    cursor: pointer;
+}
+
+.form--hubspot .hs-fieldtype-select .input {
+    position: relative;
+}
+
+.wpforms-field-select::after,
+.form--hubspot .hs-fieldtype-select .input::after {
+    font-family: 'Material Symbols Outlined';
+    content: "expand_more";
+    -webkit-font-feature-settings: 'liga';
+    font-size: 22px;
+    pointer-events: none;
+    position: absolute;
+    color: #636363;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Fecha */
+.form--wpforms .wpforms-datepicker-wrap .wpforms-field-medium+.wpforms-datepicker-clear {
+    right: 12px !important;
+}
+
+/* Checkbox y radio */
+input[type="checkbox"],
+input[type="radio"] {
+    width: 20px !important;
+    min-width: 20px;
+    max-width: 20px;
+    height: 20px !important;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox ul,
+.form--wpforms .wpforms-field-checkbox ul,
+.form--wpforms .wpforms-field-radio ul,
+.form--hubspot .hs-fieldtype-booleancheckbox ul,
+.form--hubspot .hs-fieldtype-checkbox ul,
+.form--hubspot .hs-fieldtype-radio ul {
+    padding: 0;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox ul,
+.form--hubspot .hs-fieldtype-booleancheckbox ul {
+    line-height: 1.5;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox,
+.form--wpforms .wpforms-field-checkbox,
+.form--wpforms .wpforms-field-radio,
+.form--wpforms .wpforms-field-file-upload,
+.form--hubspot .hs-fieldtype-booleancheckbox,
+.form--hubspot .hs-fieldtype-checkbox,
+.form--hubspot .hs-fieldtype-radio,
+.form--hubspot .hs-fieldtype-file {
+    margin: 25px 0;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox li,
+.form--wpforms .wpforms-field-checkbox li,
+.form--wpforms .wpforms-field-radio li,
+.form--hubspot .hs-fieldtype-booleancheckbox li,
+.form--hubspot .hs-fieldtype-checkbox li,
+.form--hubspot .hs-fieldtype-radio li {
+    display: flex;
+    margin: 0;
+    margin-bottom: 7px;
+}
+
+.form--hubspot .hs-fieldtype-booleancheckbox li label,
+.form--hubspot .hs-fieldtype-checkbox li label,
+.form--hubspot .hs-fieldtype-radio li label {
+    display: flex;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox li:last-child,
+.form--wpforms .wpforms-field-checkbox li:last-child,
+.form--wpforms .wpforms-field-radio li:last-child,
+.form--hubspot .hs-fieldtype-booleancheckbox li:last-child,
+.form--hubspot .hs-fieldtype-checkbox li:last-child,
+.form--hubspot .hs-fieldtype-radio li:last-child {
+    margin-bottom: 0;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox .wpforms-field-label-inline,
+.form--wpforms .wpforms-field-checkbox .wpforms-field-label-inline,
+.form--wpforms .wpforms-field-radio .wpforms-field-label-inline,
+.form--hubspot .hs-fieldtype-booleancheckbox li label span,
+.form--hubspot .hs-fieldtype-checkbox li label span,
+.form--hubspot .hs-fieldtype-radio li label span {
+    padding-left: 10px;
+    cursor: pointer;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox .wpforms-field-label-inline a,
+.form--wpforms .wpforms-field-checkbox .wpforms-field-label-inline a,
+.form--wpforms .wpforms-field-radio .wpforms-field-label-inline a,
+.form--hubspot .hs-fieldtype-booleancheckbox li label span a,
+.form--hubspot .hs-fieldtype-checkbox li label span a,
+.form--hubspot .hs-fieldtype-radio li label span a {
+    text-decoration: underline;
+    border: none !important;
+}
+
+/* Letra pequeña del RGPD */
+.form--wpforms .wpforms-field-gdpr-checkbox .wpforms-field-description,
+.form--hubspot .hs-richtext {
+    /*height: 50px; */ /* en 2024-09-23 se actualizo el formulario de Hubspot y estas clases daban problemas */
+    overflow-y: auto;
+    color: #a2a2a2;
+    margin-bottom: 15px !important;
+    line-height: 1.4 !important;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox .wpforms-field-description a,
+.form--hubspot .hs-richtext a {
+    text-decoration: underline;
+}
+
+.form--hubspot .hs-richtext {
+    /*margin-bottom: -10px !important;*/ /* en 2024-09-23 se actualizo el formulario de Hubspot y estas clases daban probelmas */
+}
+
+.form--hubspot .hs-richtext p {
+    margin: 0;
+}
+
+
+/* Range */
+input[type=range] {
+    height: 24px;
+    -webkit-appearance: none;
+    margin: 10px 0;
+    width: 100%;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    animate: 0.2s;
+    box-shadow: 0px 0px 0px #343434;
+    background: #f0f0f0;
+    border-radius: 20px;
+    border: 0px solid #343434;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    box-shadow: 0px 0px 0px #343434;
+    border: 0px solid #343434;
+    height: 15px;
+    width: 15px;
+    border-radius: 25px;
+    background: #343434;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -7px;
+}
+
+input[type=range]:focus::-webkit-slider-runnable-track {
+    background: #f0f0f0;
+}
+
+input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    animate: 0.2s;
+    box-shadow: 0px 0px 0px #343434;
+    background: #f0f0f0;
+    border-radius: 20px;
+    border: 0px solid #343434;
+}
+
+input[type=range]::-moz-range-thumb {
+    box-shadow: 0px 0px 0px #343434;
+    border: 0px solid #343434;
+    height: 15px;
+    width: 15px;
+    border-radius: 25px;
+    background: #343434;
+    cursor: pointer;
+}
+
+input[type=range]::-ms-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    animate: 0.2s;
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+
+input[type=range]::-ms-fill-lower {
+    background: #f0f0f0;
+    border: 0px solid #343434;
+    border-radius: 40px;
+    box-shadow: 0px 0px 0px #343434;
+}
+
+input[type=range]::-ms-fill-upper {
+    background: #f0f0f0;
+    border: 0px solid #343434;
+    border-radius: 40px;
+    box-shadow: 0px 0px 0px #343434;
+}
+
+input[type=range]::-ms-thumb {
+    margin-top: 1px;
+    box-shadow: 0px 0px 0px #343434;
+    border: 0px solid #343434;
+    height: 15px;
+    width: 15px;
+    border-radius: 25px;
+    background: #343434;
+    cursor: pointer;
+}
+
+input[type=range]:focus::-ms-fill-lower {
+    background: #f0f0f0;
+}
+
+input[type=range]:focus::-ms-fill-upper {
+    background: #f0f0f0;
+}
+
+
+/* Campos de archivo */
+.form--wpforms .modern-title {
+    color: #837b7b;
+}
+
+/* Labels */
+.form--wpforms .wpforms-field-label,
+.form--hubspot .hs-form-field>label {
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form--wpforms .wpforms-field-checkbox .wpforms-field-label,
+.form--wpforms .wpforms-field-radio .wpforms-field-label,
+.form--hubspot .hs-fieldtype-checkbox>label,
+.form--hubspot .hs-fieldtype-radio>label {
+    margin-bottom: 10px;
+}
+
+.form--wpforms .wpforms-label-hide {
+    display: none !important;
+}
+
+/* Textos de ayuda */
+.form--hubspot .hs-field-desc {
+    display: block;
+    margin-top: -4px;
+    margin-bottom: 6px;
+}
+
+.form--wpforms .wpforms-container .wpforms-field-description {
+    margin-top: 5px;
+    margin-bottom: -3px;
+}
+
+
+
+/* Asteriscos de campos requeridos */
+.form--wpforms .wpforms-required-label,
+.form--hubspot .hs-form-required {
+    display: none;
+}
+
+/* Mensajes de error */
+.form--wpforms .wpforms-container em.wpforms-error,
+.form--hubspot .hs-error-msg {
+    margin-top: 5px;
+    display: block;
+    line-height: 1.4;
+}
+
+.form--wpforms .wpforms-field-gdpr-checkbox em.wpforms-error,
+.form--wpforms .wpforms-field-checkbox em.wpforms-error,
+.form--wpforms .wpforms-field-radio em.wpforms-error,
+.form--hubspot .hs-fieldtype-booleancheckbox .hs-error-msg,
+.form--hubspot .hs-fieldtype-checkbox .hs-error-msg,
+.form--hubspot .hs-fieldtype-radio .hs-error-msg {
+    margin-left: 30px;
+}
+
+.form--hubspot .hs-error-msgs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.form--hubspot .hs_error_rollup {
+    display: none;
+}
+
+.form--wpforms .wpforms-error-container,
+.form--wpforms .wpforms-confirmation-container {
+    padding: 15px;
+    font-size: 17px;
+    background: #f8d9d9;
+    margin-bottom: 40px;
+    border-radius: 6px;
+}
+
+.form--wpforms .wpforms-confirmation-container {
+    background: #deecca;
+    color: #4e9100;
+    margin-bottom: 0;
+}
+
+
+/* Mensaje al enviar el formulario */
+.form--wpforms .wpforms-confirmation-container p {
+    margin: 0 !important;
+}
+
+
+/* Formulario por pasos */
+.form--wpforms .wpforms-field-pagebreak .wpforms-clear::before,
+.form--wpforms .wpforms-field-pagebreak .wpforms-clear::after {
+    content: none;
+}
+
+/* Formulario por pasos: conector */
+.form--wpforms .wpforms-page-indicator-page .wpforms-page-indicator-page-number {
+    transition: 0.15s;
+}
+
+.form--wpforms .wpforms-page-indicator-page .wpforms-page-indicator-page-triangle {
+    transition: 0.15s;
+    opacity: 0;
+}
+
+.form--wpforms .wpforms-page-indicator-page.active .wpforms-page-indicator-page-triangle {
+    opacity: 1;
+}
+
+.form--wpforms .wpforms-container .wpforms-page-indicator.connector .wpforms-page-indicator-page {
+    position: relative;
+    height: 50px;
+}
+
+.form--wpforms .wpforms-page-indicator-page .wpforms-page-indicator-page-title {
+    transition: 0.15s;
+    opacity: 0;
+    pointer-events: none;
+    padding: 0 !important;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.form--wpforms .wpforms-page-indicator-page.active .wpforms-page-indicator-page-title {
+    opacity: 1;
+    pointer-events: unset;
+}
+
+/* Formulario por pasos: barra de progreso */
+.form--wpforms .wpforms-page-indicator.progress {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.form--wpforms .wpforms-page-indicator-page-title,
+.form--wpforms .wpforms-page-indicator-page-title-sep {
+    display: none;
+}
+
+.form--wpforms .wpforms-page-indicator-page-progress-wrap {
+    border-radius: 0 !important;
+}
+
+/* Formulario por pasos: alinear último botón de enviar */
+.form--wpforms .wpforms-form {
+    position: relative;
+}
+
+.form--wpforms .wpforms-page-indicator+.wpforms-field-container+.wpforms-submit-container {
+    position: absolute;
+    margin: 0;
+    transform: translateY(-100%);
+    right: 0;
+}
+
+
+
+/* ---------------------------------------- */
+/* Iconos */
+
+/* Relleno */
+.material-symbols-outlined--filled {
+    font-variation-settings: 'FILL' 1;
+}
+
+
+/* ---------------------------------------- */
+/* Consultas */
+
+.dynamic-module {
+    transition: 0.3s;
+}
+
+.dynamic-module--filtering {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.dynamic-module--results {
+    display: none;
+}
+
+.dynamic-module--results__none {
+    grid-column: 1 / -1;
+}
+
+.dynamic-module--results__none--hide {
+    display: none;
+}
+
+.dynamic-module--more--hidden {
+    display: none;
+}
+
+.dynamic-module--calendar {
+    overflow: hidden;
+    width: 100%;
+}
+
+.dynamic-module-group {
+    max-width: 300px;
+}
+
+.dynamic-module--count {}
+
+
+/* ---------------------------------------- */
+/* Filtros */
+
+.filters__item--hidden {
+    display: none;
+}
+
+.filters__taxonomy--hidden {
+    display: none;
+}
+
+/* ---------------------------------------- */
+/* Calendario */
+
+.calendar .slider {
+    padding: 0;
+}
+
+.calendar .slider .swiper-button-next,
+.calendar .slider .swiper-button-prev {
+    top: 12px;
+}
+
+.calendar__month__title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.calendar__weekday {
+    margin-bottom: 10px;
+}
+
+.calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+    grid-gap: 8px;
+}
+
+.calendar__day {
+    width: 35px;
+    height: 35px;
+    border-radius: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.15s;
+}
+
+.calendar__day--results:not(.calendar__day--results--hidden) {
+    cursor: pointer;
+}
+
+.calendar__day--week-0 {
+    grid-column: 1;
+}
+
+.calendar__day--week-1 {
+    grid-column: 2;
+}
+
+.calendar__day--week-2 {
+    grid-column: 3;
+}
+
+.calendar__day--week-3 {
+    grid-column: 4;
+}
+
+.calendar__day--week-4 {
+    grid-column: 5;
+}
+
+.calendar__day--week-5 {
+    grid-column: 6;
+}
+
+.calendar__day--week-6 {
+    grid-column: 7;
+}
+
+
+/* ---------------------------------------- */
+/* Slider */
+
+.slider {
+    padding: 0 80px;
+    position: relative;
+}
+
+/* Ajustes flechas */
+.slider .swiper-button-next,
+.slider .swiper-button-prev {
+    width: auto;
+    height: auto;
+    margin: 0;
+    transform: translateY(-50%);
+    top: 50%;
+    overflow: hidden;
+    color: inherit;
+}
+
+.slider .swiper-button-next::after,
+.slider .swiper-button-prev::after {
+    content: none;
+}
+
+.slider .swiper-button-prev {
+    left: 0;
+}
+
+.slider .swiper-button-next {
+    right: 0;
+}
+
+
+/* Ajustes navegación */
+.slider .swiper-pagination {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.slider .swiper-pagination-bullet {
+    width: 25px;
+    height: 25px;
+    margin: 0 !important;
+    border-radius: 0;
+    position: relative;
+    background: none;
+    opacity: 1;
+}
+
+.slider .swiper-pagination-bullet::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 1000px;
+    transition: 0.15s;
+    background-color: #d0d0d0;
+}
+
+
+
+/* ---------------------------------------- */
+/* Acomodar */
+
+.tidy {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.tidy figcaption {
+    display: none;
+}
+
+.tidy figure {
+    width: 100%;
+    height: 100%;
+}
+
+.tidy img,
+.tidy video,
+.tidy iframe {
+    width: 100%;
+    height: 100%;
+    display: block !important;
+}
+
+/* Fit */
+.tidy--fit-contain img,
+.tidy--fit-contain video {
+    object-fit: contain;
+    object-position: center;
+}
+
+.tidy--fit-cover img,
+.tidy--fit-cover video {
+    object-fit: cover;
+    object-position: center;
+}
+
+.tidy--fit-cover.parallax {
+    overflow: hidden;
+    position: relative;
+}
+
+.tidy--fit-cover.parallax img {
+    position: absolute;
+    height: 100vh;
+    min-width: 100%;
+}
+
+/* Anchura */
+.tidy--width-50 {
+    width: 50px;
+}
+
+.tidy--width-100 {
+    width: 100px;
+}
+
+.tidy--width-150 {
+    width: 150px;
+}
+
+.tidy--width-200 {
+    width: 200px;
+}
+
+.tidy--width-250 {
+    width: 250px;
+}
+
+.tidy--width-300 {
+    width: 300px;
+}
+
+.tidy--width-350 {
+    width: 350px;
+}
+
+.tidy--width-400 {
+    width: 400px;
+}
+
+.tidy--width-450 {
+    width: 450px;
+}
+
+.tidy--width-500 {
+    width: 500px;
+}
+
+.tidy--width-550 {
+    width: 550px;
+}
+
+.tidy--width-600 {
+    width: 600px;
+}
+
+/* Altura */
+.tidy--height-50 {
+    height: 50px;
+}
+
+.tidy--height-100 {
+    height: 100px;
+}
+
+.tidy--height-150 {
+    height: 150px;
+}
+
+.tidy--height-200 {
+    height: 200px;
+}
+
+.tidy--height-250 {
+    height: 250px;
+}
+
+.tidy--height-300 {
+    height: 300px;
+}
+
+.tidy--height-350 {
+    height: 350px;
+}
+
+.tidy--height-400 {
+    height: 400px;
+}
+
+.tidy--height-450 {
+    height: 450px;
+}
+
+.tidy--height-500 {
+    height: 500px;
+}
+
+.tidy--height-550 {
+    height: 550px;
+}
+
+.tidy--height-600 {
+    height: 600px;
+}
+
+
+/* ---------------------------------------- */
+/* Masonry */
+
+.masonry {
+    display: grid;
+    grid-gap: 25px;
+}
+
+.masonry--cols-1 {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.masonry--cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.masonry--cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.masonry--cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1110px) {
+
+    .masonry {
+        grid-gap: 15px;
+    }
+
+}
+
+@media (max-width: 680px) {
+
+    .masonry {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .masonry__media {
+        grid-column: unset !important;
+    }
+
+    .masonry__file {
+        aspect-ratio: unset !important;
+    }
+
+}
+
+
+/* ---------------------------------------- */
+/* Tabs */
+
+.tab {
+    display: none;
+}
+
+.tab--displayed {
+    display: block;
+}
+
+
+/* ---------------------------------------- */
+/* Pop Ups */
+
+.popup {
+    pointer-events: none;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup__background {
+    opacity: 0;
+    transition: 1s;
+    background: black;
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.popup__wrapper {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: 0.5s;
+    position: relative;
+}
+
+.popup__close {}
+
+.popup--displayed {
+    pointer-events: unset;
+}
+
+.popup--displayed .popup__background {
+    opacity: 0.7;
+}
+
+.popup--displayed .popup__wrapper {
+    opacity: 1;
+    transform: none;
+}
+
+
+
+/* ---------------------------------------- */
+/* Logo */
+
+.logo {
+    position: relative;
+}
+
+.logo__image {
+    display: block;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.logo__image--secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+
+/* ---------------------------------------- */
+/* Dropdown */
+
+.dropdown {
+    position: relative;
+    text-transform: uppercase;
+}
+
+.dropdown__current {
+    cursor: pointer;
+}
+
+.dropdown__current__icon {
+    transition: 0.15s;
+}
+
+.dropdown__dropped {
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 2px);
+    transform: translateX(-50%) translateY(10px);
+    padding-top: 8px;
+    pointer-events: none;
+    transition: 0.3s;
+    opacity: 0;
+    text-align: center;
+}
+
+.dropdown__item {
+    list-style: none;
+}
+
+.dropdown__item--current {}
+
+.dropdown__link {
+    padding: 1px 0;
+    display: inline-block;
+}
+
+.dropdown:hover .dropdown__dropped {
+    transform: translateX(-50%);
+    opacity: 1;
+    pointer-events: unset;
+}
+
+.dropdown:hover .dropdown__current__icon {
+    transform: scale(1, -1);
+}
+
+
+/* ---------------------------------------- */
+/* Texto formateado */
+
+/* Alineamiento */
+.text--align-left {
+    text-align: left;
+}
+
+.text--align-center {
+    text-align: center;
+}
+
+.text--align-center .flex {
+    justify-content: center;
+}
+
+.text--align-right {
+    text-align: right;
+}
+
+.text--align-right .flex {
+    justify-content: flex-end;
+}
+
+/* Márgenes contenidos */
+.text>*:first-child {
+    margin-top: 0 !important;
+}
+
+.text>*:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Enlaces internos */
+.text--links-m a:not(.button):not(.share__link):not(.cta_button) {
+    border-bottom: 2px solid;
+}
+
+.text--links-s a:not(.button):not(.share__link):not(.cta_button) {
+    border-bottom: 1px solid;
+}
+
+/* Indent de listados */
+.text ol,
+.text ul {
+    padding-left: 30px;
+}
+
+.text li:first-child {
+    margin-top: 0;
+}
+
+.text li:last-child {
+    margin-bottom: 0;
+}
+
+.text .flex {
+    padding: 0;
+}
+
+/* Embebidos */
+.text iframe {
+    max-width: 100%;
+}
+
+/* Medios de WordPress y Hubspot */
+.text .wp-block-image img,
+.text .hs-cta-img {
+    margin: 0;
+}
+
+.hs-cta-wrapper {
+    display: block;
+}
+
+
+/* ---------------------------------------- */
+/* Texto */
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td,
+table th {
+    vertical-align: top;
+}
+
+.wp-block-table table {
+    margin: 0 !important;
+}
+
+/* Intro */
+.intro {
+    padding-left: 22px;
+    border-left: 6px solid;
+}
+
+/* Tweet */
+.tweet {
+    color: #1f9bf0;
+}
+
+.tweet__wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #ebf6fe;
+    border: 3px solid #1f9bf0 !important;
+    transition: 0.15s;
+    justify-content: space-between;
+}
+
+.tweet__icon {
+    margin-left: 20px;
+    font-size: 30px;
+    transition: 0.25s;
+}
+
+.tweet:hover .tweet__wrapper {
+    transform: scale(1.01);
+    background-color: #e7f5ff;
+}
+
+.tweet:hover .tweet__icon {
+    transition-delay: 0.1s;
+    transform: scale(1.3);
+}
+
+/* Cita */
+.wp-block-quote {
+    border-top: 1px solid #a6a6a6;
+    padding: 30px;
+    padding-bottom: 0;
+    padding-left: 120px;
+    font-style: italic;
+    position: relative;
+    color: #565656;
+}
+
+.wp-block-quote::before {
+    content: '“';
+    opacity: 0.3;
+    position: absolute;
+    font-size: 210px;
+    line-height: 1;
+    left: 0;
+    top: 0;
+}
+
+.wp-block-quote p {
+    margin-bottom: 10px !important;
+    max-width: 600px;
+}
+
+.wp-block-quote cite {
+    font-size: 16px;
+}
+
+/* Check */
+.check {
+    display: flex;
+}
+
+.check+.check {
+    margin-top: 12px;
+}
+
+.check__icon {
+    margin-right: 12px;
+}
+
+.check__text {
+    margin-top: 6px;
+}
+
+/* Captions */
+figcaption {
+    border-top: 1px solid;
+}
+
+/* Medios */
+.wp-block-image img {
+    display: inline-block;
+}
+
+.wp-block-video video {
+    display: inline-block;
+}
+
+
+/* ---------------------------------------- */
+/* Campo de búsqueda */
+
+.search {
+    position: relative;
+    min-width: 290px;
+}
+
+.search__input {
+    width: 100%;
+    padding-left: 45px !important;
+    padding-right: 45px !important;
+}
+
+.search__input:invalid+.search__icon--delete {
+    opacity: 0;
+}
+
+.search__icon {
+    position: absolute;
+    height: 100%;
+    opacity: 0.5;
+    top: 0;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.search__icon:hover {
+    opacity: 1;
+}
+
+.search__icon--submit {
+    left: 0;
+}
+
+.search__icon--delete {
+    right: 0;
+}
+
+
+/*
+.search__input {
+    padding: 5px 12px;
+    font-size: 14px;
+    padding-right: 20px;
+}
+
+*/
+
+
+/* ---------------------------------------- */
+/* Tablas de precios */
+
+/* Virgo */
+.virgo {
+    padding-top: 60px;
+}
+
+.virgo--featured {
+    padding-top: 0;
+}
+
+.virgo__featured {
+    height: 60px;
+}
+
+.virgo__description {
+    margin-top: 5px;
+}
+
+.virgo__characteristics {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.virgo__characteristic {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.virgo__characteristic:last-child {
+    margin-bottom: 0;
+}
+
+.virgo__characteristic__icon {
+    margin-right: 6px;
+    margin-top: -1px;
+}
+
+.virgo__price {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.virgo__price__currency {
+    margin-left: 8px;
+}
+
+.virgo__buttons {
+    margin-top: 30px;
+}
+
+
+/* ---------------------------------------- */
+/* Pasos */
+
+/* Leo */
+.leo {
+    position: relative;
+}
+
+.leo__step {
+    position: absolute;
+    font-size: 130px;
+    line-height: 1;
+    margin-left: -60px;
+    opacity: 0.08;
+    z-index: -1;
+    width: 80px;
+    text-align: right;
+    top: -30px;
+}
+
+
+/* ---------------------------------------- */
+/* Counters */
+
+/* Linx */
+.linx__value {
+    margin-top: -10px;
+}
+
+.linx__subtitle {
+    margin: auto;
+    max-width: 200px;
+}
+
+
+/* ---------------------------------------- */
+/* Características */
+
+/* Centauri */
+.centauri {
+    text-align: center;
+}
+
+.centauri__image {
+    display: inline-block;
+    max-width: 130px;
+    max-height: 100px;
+}
+
+.centauri__text {
+    margin-top: 20px;
+}
+
+/* Gemeni */
+.gemini__image {
+    display: inline-block;
+    max-width: 50px;
+    max-height: 50px;
+}
+
+.gemini__text {
+    margin-top: 15px;
+}
+
+
+/* ---------------------------------- */
+/* Testimonios */
+
+/* Vega */
+.vega {
+    text-align: center;
+}
+
+.vega__stars {
+    margin-bottom: 15px;
+}
+
+.vega__author {
+    margin-top: 20px;
+    display: block;
+    font-style: normal;
+    color: #373737;
+}
+
+.vega__author__role {
+    display: block;
+    color: #717171;
+}
+
+
+/* ---------------------------------- */
+/* Cards */
+
+.card {
+    position: relative;
+}
+
+.card--hidden {
+    display: none;
+}
+
+/* Orión */
+.orion {
+    background: linear-gradient(rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.7) 100%), linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.orion__gallery {
+    list-style: none;
+    position: relative;
+    z-index: -1;
+}
+
+.orion__gallery__image {
+    transition: 1.5s;
+}
+
+.orion__data {
+    position: absolute;
+    bottom: 0;
+    max-width: 380px;
+}
+
+.orion:hover .orion__gallery__image {
+    transform: scale(1.1);
+}
+
+/* Casiopea */
+.casiopea__data {
+    max-width: 600px;
+}
+
+
+/* ---------------------------------- */
+/* Acordeones */
+
+.accordion+.accordion {
+    margin-top: 12px;
+}
+
+.accordion__content {
+    display: none;
+    max-width: var(--breakpoint-s);
+}
+
+.accordion--displayed .accordion__content {
+    display: block;
+}
+
+/* Aries */
+.aries__title {
+    position: relative;
+    cursor: pointer;
+    padding-right: 50px;
+}
+
+.aries__title__arrow {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: 0.15s;
+    pointer-events: none;
+}
+
+.accordion--displayed .aries__title__arrow {
+    transform: translateY(-50%) scale(1, -1);
+}
+
+
+/* ---------------------------------- */
+/* Header */
+
+/* Preheader */
+.preheader .search__input {
+    padding: 4px 30px !important;
+    font-size: 14px;
+}
+
+.preheader .search__icon {
+    padding: 0 6px;
+}
+
+.preheader .search__icon span {
+    font-size: 20px !important;
+}
+
+
+
+/* Menú hamburguesa */
+.header__hamburguer {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    position: relative;
+}
+
+.header__hamburguer>* {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.header__hamburguer__close {
+    opacity: 0;
+}
+
+.header--open .header__hamburguer {
+    color: black !important;
+}
+
+.header--open .header__hamburguer>* {
+    transform: translateX(-50%) translateY(-50%) scale(-1, 1);
+}
+
+.header--open .header__hamburguer__close {
+    opacity: 1;
+}
+
+.header--open .header__hamburguer__menu {
+    opacity: 0;
+}
+
+.header--open {
+    overflow-y: hidden;
+}
+
+/* Logotipo */
+.header--open .header__logo .logo__image--main {
+    opacity: 1 !important;
+}
+
+.header--open .header__logo .logo__image--secondary {
+    opacity: 0 !important;
+}
+
+body.scroll--top .offset--transparent .header--double-logo .header__logo .logo__image--main {
+    opacity: 0;
+}
+
+body.scroll--top .offset--transparent .header--double-logo .header__logo .logo__image--secondary {
+    opacity: 1;
+}
+
+/* Offset top */
+.offset--transparent .header__background,
+.offset--transparent .preheader__background,
+.offset--transparent .header__box,
+.offset--transparent .header .logo__image {
+    transition: 0.3s;
+}
+
+.offset--transparent .header__nav,
+.offset--transparent .preheader__nav {
+    transition: 0.3s;
+}
+
+body.scroll--top .offset--transparent .header__background,
+body.scroll--top .offset--transparent .preheader__background {
+    background: none;
+}
+
+body.scroll--top .header__box {
+    box-shadow: none;
+}
+
+body.scroll--top .offset--transparent .header__hamburguer {
+    color: white;
+}
+
+body.scroll--top .offset--transparent .preheader__nav {
+    color: #b0b0b0 !important;
+}
+
+@media (min-width: 1111px) {
+
+    body.scroll--top .offset--transparent .header__nav {
+        color: white;
+    }
+
+}
+
+
+/* Menú desplegable */
+.header__nav {
+    transition: 0.3s;
+    text-align: left;
+}
+
+@media (max-width: 1110px) {
+
+    .header__nav {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        pointer-events: none;
+        padding-top: 100px;
+    }
+
+    .header__nav::after {
+        content: '';
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        position: absolute;
+        background: #ffffffdb;
+        display: block;
+        z-index: -1;
+        backdrop-filter: blur(10px);
+    }
+
+    .header__nav .menu__container {
+        display: block;
+    }
+
+    .header__nav .menu__item {
+        margin: 0 10px;
+    }
+
+    .header__nav .menu__item__link {
+        display: block;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        font-size: 18px;
+    }
+
+    .header--open .header__nav {
+        opacity: 1;
+        pointer-events: unset;
+    }
+
+}
+
+
+/* ---------------------------------- */
+/* Menú */
+
+.menu__submenu {
+    display: none;
+    position: absolute;
+}
+
+.menu__item--has-children {
+    position: relative;
+}
+
+.menu__item--has-children:hover .menu__submenu {
+    display: block;
+}
+
+
+/* ---------------------------------- */
+/* Footer */
+
+/* Hércules */
+.hercules__left>* {
+    margin: 35px 0;
+}
+
+.hercules__left>*:first-child {
+    margin-top: 0;
+}
+
+.hercules__left>*:last-child {
+    margin-bottom: 0;
+}
+
+.hercules__bottom {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.hercules__right li {
+    list-style: none;
+}
+
+.hercules__right a {
+    display: inline-block;
+    padding: 5px 0;
+}
+
+.hercules__right__menu {
+    margin-top: 10px;
+}
+
+.hercules .menu a:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------- */
+/* Migas de pan */
+
+/* Perseo */
+.perseo__arrow {
+    position: relative;
+    top: -1px;
+    display: flex;
+}
+
+
+/* ---------------------------------- */
+/* Switchers */
+
+/* Acuario */
+.acuario {
+    display: inline-flex;
+    list-style: none;
+    overflow: hidden;
+}
+
+.acuario__item {
+    transition: 0.15s;
+}
+
+.acuario__link {
+    padding: 15px 35px;
+    display: block;
+}
+
+
+/* ---------------------------------- */
+/* Widgets */
+
+/* Share */
+.share {
+    text-align: left;
+}
+
+.share__link {
+    width: 38px;
+    height: 38px;
+    border-radius: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: 0.15s;
+}
+
+.share__item,
+.share__container {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 980px) {
+
+    .share {
+        display: block;
+    }
+
+    .share>* {
+        margin: 5px 0;
+    }
+
+    .share__container {
+        margin-top: 15px !important;
+    }
+
+}
+
+
+
+
+/* TODO Falta leyenda de tablas, imágenes? vídeos? etc... */

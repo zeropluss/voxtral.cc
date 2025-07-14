@@ -1,0 +1,19 @@
+# H2RSite.org
+> H2RSite.org is a global platform providing innovative hydrogen energy solutions, including advanced membrane reactor technology, hydrogen purification, and clean energy applications for industry and sustainability.
+
+H2RSite.org offers expert insights, product information, and practical applications for hydrogen energy, supporting the transition to a cleaner future.
+
+## Core Content
+- [Solutions](https://h2rsite.org/solutions.html): Overview of hydrogen solutions and technologies
+- [Technology](https://h2rsite.org/technology.html): Details on membrane reactor and purification technology
+- [Applications](https://h2rsite.org/applications.html): Industrial and sustainable use cases for hydrogen
+
+## Resources
+- [FAQ](https://h2rsite.org/faq): Answers to common questions about hydrogen energy
+- [Contact](https://h2rsite.org/contact.html): How to reach our team
+
+## Optional
+- [About](https://h2rsite.org/about.html): Company background and mission
+- [Terms](https://h2rsite.org/terms.html): Terms of Service
+- [Privacy](https://h2rsite.org/privacy.html): Privacy Policy
+- [Permissions](https://h2rsite.org/permissions.html): Permissions Policy 

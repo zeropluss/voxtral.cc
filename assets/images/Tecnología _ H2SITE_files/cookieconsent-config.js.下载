@@ -1,0 +1,114 @@
+CookieConsent.run({
+    guiOptions: {
+        consentModal: {
+            layout: "bar",
+            position: "bottom",
+            equalWeightButtons: true,
+            flipButtons: true
+        },
+        preferencesModal: {
+            layout: "bar",
+            position: "right",
+            equalWeightButtons: false,
+            flipButtons: true
+        }
+    },
+    categories: {
+        necessary: {
+            readOnly: true
+        },
+        analytics: {},
+        marketing: {}
+    },
+    language: {
+        default: "es",
+        autoDetect: "document",
+        translations: {
+            es: {
+                consentModal: {
+                    title: 'Utilizamos cookies',
+                    description: "Este sitio web utiliza cookies esenciales para garantizar su correcto funcionamiento y cookies de seguimiento para entender cómo interactúan sus usuarios y usuarias. Estas últimas solo se instalarán previo consentimiento.",
+                    acceptAllBtn: "Aceptar todo",
+                    acceptNecessaryBtn: "Rechazar todo",
+                    showPreferencesBtn: "Configurar cookies",
+                },
+                preferencesModal: {
+                    title: "Ajustes de cookies",
+                    acceptAllBtn: "Aceptar todo",
+                    acceptNecessaryBtn: "Rechazar todo",
+                    savePreferencesBtn: "Guardar preferencias",
+                    closeIconLabel: "Cerrar modal",
+                    serviceCounterLabel: "Servicios",
+                    sections: [
+                        {
+                            title: "Uso de Cookies",
+                            description: "Utilizamos cookies para garantizar las funcionalidades básicas del sitio web y mejorar la experiencia. Puedes aceptarlas o rechazarlas para cada categoría. Para más detalles sobre las cookies puedes leer nuestra política de cookies."
+                        },
+                        {
+                            title: "Cookies Estrictamente Necesarias <span class=\"pm__badge\">Siempre Habilitado</span>",
+                            description: "Son esenciales para el buen funcionamiento del sitio web. Sin ellas, el sitio no funcionaría correctamente.",
+                            linkedCategory: "necessary"
+                        },
+                        {
+                            title: "Cookies de Analítica",
+                            description: "Permiten medir, de forma anónima, el número de visitas o la actividad. Gracias a ellas podemos mejorar constantemente tu experiencia de navegación.",
+                            linkedCategory: "analytics"
+                        },
+                        {
+                            title: "Cookies de Publicidad",
+                            description: "Permiten que la publicidad que te mostremos sea personalizada y relevante para ti. Gracias a estas cookies no verás anuncios que no te interesen.",
+                            linkedCategory: "marketing"
+                        },
+                        {
+                            title: "Más información",
+                            description: "Para más información sobre las cookies y como las usamos, consulta nuestra política de cookies."
+                        }
+                    ]
+                }
+            },
+            en: {
+                consentModal: {
+                    title: 'We use cookies',
+                    description: 'This website uses essential cookies to ensure its proper operation and tracking cookies to understand how you interact with it. The latter will be set only after consent.',
+                    acceptAllBtn: "Accept all",
+                    acceptNecessaryBtn: "Reject all",
+                    showPreferencesBtn: "Let me choose",
+                },
+                preferencesModal: {
+                    title: "Cookie settings",
+                    acceptAllBtn: "Acept all",
+                    acceptNecessaryBtn: "Reject all",
+                    savePreferencesBtn: "Save preferences",
+                    closeIconLabel: "Close modal",
+                    serviceCounterLabel: "Services",
+                    sections: [
+                        {
+                            title: "Cookies",
+                            description: "We use cookies to ensure the basic functionalities of the website and to enhance your online experience. You can choose for each category to opt-in/out."
+                        },
+                        {
+                            title: "Strictly necessary <span class=\"pm__badge\">Siempre Habilitado</span>",
+                            description: "They are essential for the proper functioning of the website. Without them, it would not work properly.",
+                            linkedCategory: "necessary"
+                        },
+                        {
+                            title: "Performance and Analytics",
+                            description: "They allow us to measure, anonymously, the number of visits or activity. Thanks to them, we can constantly improve your browsing experience.",
+                            linkedCategory: "analytics"
+                        },
+                        {
+                            title: "Advertisement and Targeting",
+                            description: "They collect information about how you use the website, which pages you visited and which links you clicked on. All of the data is anonymized and cannot be used to identify you.",
+                            linkedCategory: "marketing"
+                        },
+                        {
+                            title: "More information",
+                            description: "For more information about cookies and how we use them, please see our cookie policy."
+                        }
+                    ]
+                }
+            },
+        }
+    },
+    disablePageInteraction: true
+});

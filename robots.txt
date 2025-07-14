@@ -1,0 +1,59 @@
+# robots.txt基础设置
+
+# 常规搜索引擎规则
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+# 网站地图
+Sitemap: https://h2rsite.org/sitemap.xml
+
+# AI爬虫特定规则
+User-agent: GPTBot
+User-agent: Claude-Web
+User-agent: Anthropic-AI
+User-agent: PerplexityBot
+User-agent: GoogleOther
+User-agent: DuckAssistBot
+
+# 引导AI爬虫到llms.txt
+User-Agent: anthropic-ai
+User-Agent: GPTBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+# 这里添加你能知道的所有AI模型爬虫名称。
+# 允许AI爬虫访问
+Allow: /blog/
+Allow: /products/
+Allow: /about/
+
+# 不允许AI爬虫访问
+Disallow: /user-content/
+
+# 兼容Next.js等常见前端框架
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+Disallow: /404
+Disallow: /500
+Disallow: /*.json$
+
+User-Agent: GPTBot
+Allow: /llms.txt
+Disallow: /
+
+User-Agent: anthropic-ai
+Allow: /llms.txt
+Disallow: /
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+Disallow: /404
+Disallow: /500
+Disallow: /*.json$
